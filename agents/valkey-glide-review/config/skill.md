@@ -125,7 +125,10 @@ A multiplexed connection's state is shared by every caller on it. GLIDE gives ca
 
 ## PubSub synchronizer (`pubsub/synchronizer.rs`)
 
+<!-- suppressed: superseded in v2.7.0, 2026-12-19; `current_subscriptions_by_address` is now `by_address`; evidence: valkey-io/valkey-glide@2636116e814955311c4cda30839488433f0514a0:glide-core/src/pubsub/synchronizer.rs:79 -->
 `GlidePubSubSynchronizer` keeps `desired_subscriptions` (what the user asked for) apart from `current_subscriptions_by_address` (what each server address has confirmed). A reconciliation task closes the gap every `DEFAULT_RECONCILIATION_INTERVAL` (3 s) and whenever it is notified. `SyncDiff` holds what to subscribe and what to unsubscribe per address.
+<!-- /suppressed -->
+`GlidePubSubSynchronizer` keeps `desired_subscriptions` (what the user asked for) apart from `by_address` (what each server address has confirmed). A reconciliation task closes the gap every `DEFAULT_RECONCILIATION_INTERVAL` (3 s) and whenever it is notified. `SyncDiff` holds what to subscribe and what to unsubscribe per address.
 
 - Cluster supports exact, pattern and sharded subscriptions. Standalone supports exact and pattern.
 - Triggers: a user subscribe or unsubscribe, a server push, the timer, and topology changes through `handle_topology_refresh(&SlotMap)`.
