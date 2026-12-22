@@ -59,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: agent-sh/agnix@8687cc693810dcb551a32f236b91148e8cda3240 # v0.63.0
+      - uses: agent-sh/agnix@be90e22ebdfb216b12367209f5f19a4483678c19 # v0.66.2
         with:
           version: 'v0.63.0'
 
